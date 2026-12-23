@@ -29,3 +29,9 @@ benchmark/tmp/
 .vscode/
 .idea/
 *.swp
+
+# Environment / OS
+.env
+.DS_Store
+Thumbs.db
+.pytest_cache/
