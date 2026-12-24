@@ -4,6 +4,21 @@ A machine-learning classification project that predicts whether a telecom
 customer will churn, giving the retention team a data-backed way to target
 at-risk customers before they leave.
 
+## Contents
+
+- [Business problem](#business-problem)
+- [Dataset](#dataset)
+- [Feature engineering](#feature-engineering)
+- [Project structure](#project-structure)
+- [How to run](#how-to-run)
+- [Results (measured on held-out test set)](#results-measured-on-held-out-test-set)
+- [Scaling to 1M+ rows](#scaling-to-1m-rows)
+- [Top 5 churn drivers](#top-5-churn-drivers-random-forest-feature-importance)
+- [Retention recommendations](#retention-recommendations)
+- [Scoring new customers](#scoring-new-customers--predictpy)
+- [Performance & scaling](#performance--scaling-optimised-nov-2026)
+- [Reproducibility](#reproducibility)
+
 ## Business problem
 
 Acquiring a new telecom customer costs far more than retaining an existing
