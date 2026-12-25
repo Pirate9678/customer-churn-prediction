@@ -76,10 +76,12 @@ def get_feature_names(preprocessor: ColumnTransformer) -> list:
 
 
 def save_pickle(obj, path: str) -> None:
+    """Serialize `obj` to `path` with pickle (e.g. the fitted preprocessor)."""
     with open(path, "wb") as f:
         pickle.dump(obj, f)
 
 
 def load_pickle(path: str):
+    """Load and return the object previously saved with save_pickle()."""
     with open(path, "rb") as f:
         return pickle.load(f)
