@@ -60,6 +60,7 @@ def load_artifact(path):
 
 
 def risk_label(probability: float) -> str:
+    """Bucket a churn probability: High >= 0.7, Medium >= 0.4, else Low."""
     if probability >= 0.7:
         return "High"
     if probability >= 0.4:
