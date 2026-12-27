@@ -15,7 +15,12 @@ DATA_PATH = "data/telco_customer_churn.csv"
 
 
 def load_data(path: str = DATA_PATH) -> pd.DataFrame:
-    """Read the raw CSV into a DataFrame."""
+    """Read the raw CSV into a DataFrame, without any cleaning.
+
+    Defaults to DATA_PATH; pass ``path`` to load a different copy
+    (e.g. the scaled-up file). Use prepare_frame() afterwards to
+    convert TotalCharges and the Churn target.
+    """
     return pd.read_csv(path)
 
 
