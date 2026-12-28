@@ -25,7 +25,12 @@ def load_data(path: str = DATA_PATH) -> pd.DataFrame:
 
 
 def prepare_frame(df: pd.DataFrame) -> pd.DataFrame:
-    """Convert TotalCharges to numeric and the Churn target to 0/1."""
+    """Convert TotalCharges to numeric and the Churn target to 0/1.
+
+    Works on a copy, so the raw frame passed in is left unchanged.
+    Blank TotalCharges (tenure 0) become NaN for the pipeline to
+    impute later.
+    """
     df = df.copy()
     # TotalCharges is blank (" ") for customers with tenure 0. to_numeric
     # with errors="coerce" already turns blank/whitespace-only strings
