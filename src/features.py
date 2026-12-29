@@ -43,7 +43,12 @@ FEATURE_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES
 
 
 def build_preprocessor() -> ColumnTransformer:
-    """Return an unfitted ColumnTransformer for the churn feature set."""
+    """Return an unfitted ColumnTransformer for the churn feature set.
+
+    Numeric features get median imputation and standard scaling;
+    categorical features get most-frequent imputation and one-hot
+    encoding, ignoring categories unseen during training.
+    """
     numeric = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
