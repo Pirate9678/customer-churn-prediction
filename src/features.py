@@ -73,7 +73,11 @@ def build_preprocessor() -> ColumnTransformer:
 
 
 def get_feature_names(preprocessor: ColumnTransformer) -> list:
-    """Column names of the transformed matrix, in order (fitted only)."""
+    """Column names of the transformed matrix, in order (fitted only).
+
+    Numeric names come first, then the one-hot columns in the order
+    the encoder produces them, matching the transformed matrix.
+    """
     cat_names = preprocessor.named_transformers_["cat"].named_steps[
         "onehot"
     ].get_feature_names_out(CATEGORICAL_FEATURES)
