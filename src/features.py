@@ -85,7 +85,11 @@ def get_feature_names(preprocessor: ColumnTransformer) -> list:
 
 
 def save_pickle(obj, path: str) -> None:
-    """Serialize `obj` to `path` with pickle (e.g. the fitted preprocessor)."""
+    """Serialize `obj` to `path` with pickle (e.g. the fitted preprocessor).
+
+    The parent directory must already exist; the file is overwritten
+    if present. Pair with load_pickle() to read it back.
+    """
     with open(path, "wb") as f:
         pickle.dump(obj, f)
 
