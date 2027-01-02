@@ -95,6 +95,10 @@ def save_pickle(obj, path: str) -> None:
 
 
 def load_pickle(path: str):
-    """Load and return the object previously saved with save_pickle()."""
+    """Load and return the object previously saved with save_pickle().
+
+    Only load pickle files from trusted sources: unpickling can
+    execute arbitrary code embedded in the file.
+    """
     with open(path, "rb") as f:
         return pickle.load(f)
